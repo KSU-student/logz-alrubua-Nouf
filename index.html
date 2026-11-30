@@ -323,9 +323,32 @@
     
     /* الفيونكة الكاملة (جناحين + عقدة + أذيال) */
     .ticket-bow {
-      position: absolute; top: -2.4rem; left: -2rem; width: 6.4rem; height: auto;
+      position: absolute; top: -1.9rem; left: -1.6rem; width: 5.2rem; height: auto;
       overflow: visible; pointer-events: none; z-index: 10;
-      transform: rotate(-8deg); filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35));
+      transform-origin: 44% 36%; transform: rotate(-22deg);
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35));
+      animation: bowSway 3.2s ease-in-out infinite, bowGlow 2.4s ease-in-out infinite;
+    }
+    .ticket-bow .bow-hl { animation: bowHl 2.4s ease-in-out infinite; }
+    .ticket-bow .spark { transform-box: fill-box; transform-origin: center; opacity: 0; animation: sparkle 2.4s ease-in-out infinite; }
+    .ticket-bow .spark.s2 { animation-delay: .8s; }
+    .ticket-bow .spark.s3 { animation-delay: 1.6s; }
+    @keyframes bowSway {
+      0%, 100% { transform: rotate(-22deg) translateY(0); }
+      50% { transform: rotate(-16deg) translateY(-3px); }
+    }
+    @keyframes bowGlow {
+      0%, 100% { filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35)) brightness(1); }
+      50% { filter: drop-shadow(0 4px 10px rgba(210,215,223,0.6)) brightness(1.3); }
+    }
+    @keyframes bowHl { 0%, 100% { stroke-opacity: .3; } 50% { stroke-opacity: 1; } }
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(.2) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1) rotate(45deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ticket-bow, .ticket-bow .bow-hl, .ticket-bow .spark { animation: none; }
+      .ticket-bow .spark { opacity: 0; }
     }
 
     .tear { position: relative; width: calc(100% + 2.2rem); height: 0; margin: 0.9rem -1.1rem; border-top: 2px dashed rgba(142,124,147,0.5); }
@@ -720,23 +743,28 @@
   const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>';
   const ICON_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
 
-  /* انفجار الفقاعات + إيموجي 🎉 على كامل الصفحة */
+  /* انفجار قصاصات ورقية ملونة ومرتبة (بدون إيموجي) */
   function triggerCelebrationConfetti() {
     try {
-      const popper = confetti.shapeFromText ? confetti.shapeFromText({ text: '🎉', scalar: 3 }) : null;
-      const base = { zIndex: 9999, disableForReducedMotion: true };
-      const colors = ['#8E7C93', '#D2D7DF', '#ffffff', '#f6c978'];
-      const end = Date.now() + CONFETTI_MS;
+      const base = {
+        zIndex: 9999, disableForReducedMotion: true,
+        colors: ['#8E7C93', '#D2D7DF', '#ffffff', '#f6c978', '#e9a23b', '#f4a6c0', '#7fd1c7', '#a78bfa'],
+        shapes: ['square', 'circle'], ticks: 240, gravity: 0.95, decay: 0.92, scalar: 1.05
+      };
+      const fire = (o) => confetti({ ...base, ...o });
 
-      confetti({ ...base, particleCount: 90, spread: 360, startVelocity: 35, origin: { x: 0.5, y: 0.4 }, colors });
+      // مدفعين من زوايا الشاشة السفلية
+      const cannons = () => {
+        fire({ particleCount: 70, angle: 60, spread: 65, startVelocity: 60, origin: { x: 0, y: 0.85 } });
+        fire({ particleCount: 70, angle: 120, spread: 65, startVelocity: 60, origin: { x: 1, y: 0.85 } });
+      };
+      // انفجار من الوسط
+      const center = () => fire({ particleCount: 110, spread: 100, startVelocity: 45, origin: { x: 0.5, y: 0.55 } });
 
-      (function frame() {
-        [[60, 0], [120, 1]].forEach(([angle, x]) => {
-          confetti({ ...base, particleCount: 3, angle, spread: 70, startVelocity: 55, origin: { x, y: 0.75 }, colors });
-          if (popper) confetti({ ...base, particleCount: 2, angle, spread: 80, startVelocity: 45, origin: { x, y: 0.75 }, shapes: [popper], scalar: 3, flat: true });
-        });
-        if (Date.now() < end) requestAnimationFrame(frame);
-      })();
+      cannons();
+      setTimeout(center, 300);
+      setTimeout(cannons, 700);
+      setTimeout(() => fire({ particleCount: 60, spread: 120, startVelocity: 35, origin: { x: 0.5, y: 0.4 } }), 1200);
     } catch (e) {}
   }
 
@@ -824,9 +852,12 @@
 <path d="M64 58L74 56C84 76 96 92 108 106L92 106L90 122C76 100 66 80 64 58Z" fill="url(#bwT)"/>
 <path d="M62 52C50 22 12 10 6 34C1 56 30 66 62 52Z" fill="url(#bwA)"/>
 <path d="M62 52C74 18 114 8 122 32C128 54 96 66 62 52Z" fill="url(#bwB)"/>
-<path d="M56 48C44 28 20 22 14 34" fill="none" stroke="#D2D7DF" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
-<path d="M68 48C80 26 104 20 114 32" fill="none" stroke="#D2D7DF" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+<path class="bow-hl" d="M56 48C44 28 20 22 14 34" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"/>
+<path class="bow-hl" d="M68 48C80 26 104 20 114 32" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"/>
 <ellipse cx="62" cy="54" rx="10" ry="9" fill="url(#bwK)"/>
+<g transform="translate(18 26)"><path class="spark s1" d="M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z" fill="#FFFFFF"/></g>
+<g transform="translate(108 24)"><path class="spark s2" d="M0-7L1.8-1.8 7 0 1.8 1.8 0 7-1.8 1.8-7 0-1.8-1.8Z" fill="#FFFFFF"/></g>
+<g transform="translate(64 44)"><path class="spark s3" d="M0-6L1.5-1.5 6 0 1.5 1.5 0 6-1.5 1.5-6 0-1.5-1.5Z" fill="#FFFFFF"/></g>
 </svg>`;
 
   function buildWinHTML(promo) {
