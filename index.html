@@ -361,7 +361,7 @@
     /* صندوق الكود + زر النسخ الصغير جنبه */
     .code-box {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: #2B1B2C; border-radius: 0.75rem; padding: 0.4rem 0.5rem; width: 100%;
+      background: #2B1B2C; border-radius: 0.75rem; padding: 0.4rem 0.5rem; width: 100%; margin-top: 0.7rem;
     }
     .code-text {
       flex: 1 1 auto; text-align: center; font-size: 1.45rem; font-weight: 900;
@@ -868,7 +868,7 @@
       const descText = promo.desc ? esc(promo.desc) : '';
       const d = fmtDate(promo.exp);
 
-      ticket = `<div class="ticket">${BOW_SVG}${brand}${descText ? `<div class="ticket-desc">${descText}</div>` : ''}<div class="code-label">كود الخصم</div><div class="code-box"><div class="code-text" id="promoCodeText">${esc(promo.code)}</div><button type="button" class="code-copy-icon-btn" id="copyCodeBtn" onclick="copyPromoCode()" aria-label="نسخ الكود">${ICON_COPY}</button></div>${d ? `<div class="tear"></div><div class="ticket-exp">${ICON_CAL}<span>صالحة حتى ${esc(d)}</span></div>` : ''}</div>`;
+      ticket = `<div class="ticket">${BOW_SVG}${brand}${descText ? `<div class="ticket-desc">${descText}</div>` : ''}<div class="code-box"><div class="code-text" id="promoCodeText">${esc(promo.code)}</div><button type="button" class="code-copy-icon-btn" id="copyCodeBtn" onclick="copyPromoCode()" aria-label="نسخ الكود">${ICON_COPY}</button></div>${d ? `<div class="tear"></div><div class="ticket-exp">${ICON_CAL}<span>صالحة حتى ${esc(d)}</span></div>` : ''}</div>`;
     }
     return `<div class="res-card win"><h2 class="res-title">${esc(config.successMsg || 'إجابة صحيحة!')}</h2>${ticket}</div>`;
   }
