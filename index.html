@@ -279,12 +279,29 @@
     .hidden { display: none !important; }
     .admin-panel { background: rgba(43, 27, 44, 0.98); border: 2px solid var(--violet); margin-top: 0.75rem; }
 
+    /* تنسيق التذييل الرسمي وزر التواصل الخفيف */
     .signature { 
-      margin-top: 1.25rem; text-align: center; font-size: 0.68rem; color: rgba(248,249,250,0.65); 
-      letter-spacing: 0.5px; line-height: 1.7; width: 100%;
+      margin-top: 1.35rem; text-align: center; font-size: 0.72rem; color: rgba(248,249,250,0.72); 
+      letter-spacing: 0.3px; line-height: 1.7; width: 100%;
     }
-    .signature a { color: var(--violet-soft); font-weight: 800; text-decoration: none; border-bottom: 1.5px dashed var(--violet); cursor: pointer; padding: 0 4px; }
-    .signature bdi { direction: ltr; unicode-bidi: isolate; }
+    .contact-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      margin-top: 0.65rem; padding: 0.42rem 1.25rem; border-radius: 999px;
+      border: 1px solid rgba(210, 215, 223, 0.28);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--violet-soft); font-family: inherit; font-size: 0.75rem; font-weight: 700;
+      cursor: pointer; transition: all 0.25s ease;
+    }
+    .contact-btn:hover {
+      background: rgba(142, 124, 147, 0.22);
+      color: #fff;
+      border-color: var(--violet-soft);
+      transform: translateY(-1px);
+    }
+    .credit {
+      margin-top: 0.65rem; font-size: 0.65rem; letter-spacing: 0.6px;
+      color: rgba(248,249,250,0.52); font-weight: 500;
+    }
 
     .toast {
       position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%) translateY(20px);
@@ -321,7 +338,6 @@
     .ticket-seal { width: 2.2rem; height: 2.2rem; color: var(--violet); margin: 0 auto; }
     .logo-wrap { background: transparent !important; border: none !important; padding: 0 !important; box-shadow: none !important; }
     
-    /* الفيونكة الكاملة (جناحين + عقدة + أذيال) */
     .ticket-bow {
       position: absolute; top: -1.9rem; left: -1.6rem; width: 5.2rem; height: auto;
       overflow: visible; pointer-events: none; z-index: 10;
@@ -356,9 +372,6 @@
     .tear::before { right: -10px; }
     .tear::after { left: -10px; }
     
-    .code-label { font-size: 0.72rem; font-weight: 700; color: #6a5a70; margin-bottom: 6px; width: 100%; text-align: center; }
-    
-    /* صندوق الكود + زر النسخ الصغير جنبه */
     .code-box {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       background: #2B1B2C; border-radius: 0.75rem; padding: 0.4rem 0.5rem; width: 100%; margin-top: 0.7rem;
@@ -398,7 +411,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- موديول التلميح المستقل -->
-  <div class="modal-overlay" id="hintModal">
+  <div class="modal-overlay" id="hintModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-icon" id="hintModalIcon">
         <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9v1m4-13.91V6h-2v1.09A5.002 5.002 0 0 0 7 12c0 1.66.83 3.12 2.1 4h5.8A4.99 4.99 0 0 0 17 12a5.002 5.002 0 0 0-4-4.91z"/></svg>
@@ -656,8 +669,11 @@
     </div>
 
     <div class="signature">
-      &copy; 2026 Nouf Alawad - نوف آل عواض<br>
-      <span>لكل فكرة صدى.. نسعد بملاحظاتكم عبر:</span> <a role="button" tabindex="0" onclick="openMail(event)"><bdi>Noufalawad20@gmail.com</bdi></a>
+      &copy; 2026 وحدة الإرشاد الأكاديمي التابع لكلية الحقوق والعلوم السياسية
+      <div>
+        <button type="button" class="contact-btn" onclick="openMail(event)">✉️ للتواصل والاقتراحات</button>
+      </div>
+      <div class="credit" dir="ltr">Designed &amp; Developed by Nouf Alawad</div>
     </div>
 
   </div>
@@ -665,12 +681,14 @@
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKLeoxfd80jCvmzyDWhnMPUwRiebDXmEoGALH5Vq31DQRrLFRAADzt7AwMDOUEEdMj/exec";
   const ADMIN_ID = "ADMIN";
-  const MAIL_TO = "Noufalawad20@gmail.com";
+  const MAIL_TO = "Academicadv7@gmail.com";
+  const MAIL_CC = "Noufalawad20@gmail.com";
+  const MAIL_SUBJECT = "بشأن | لغز الربوع";
   const CONFIG_CACHE_KEY = 'case_config_cache_v4';
   const LOGO_SIZE_KEY = 'custom_logo_size_v3';
   const OPT_LETTERS = ['أ', 'ب', 'ج', 'د'];
   const CODE_ORDINALS = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس'];
-  const CONFETTI_MS = 2200; // مدة الاحتفال قبل ظهور التذكرة
+  const CONFETTI_MS = 2200;
 
   let currentLogoSize = parseFloat(localStorage.getItem(LOGO_SIZE_KEY)) || 9.0;
   let userUsedHint = false;
@@ -743,7 +761,6 @@
   const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>';
   const ICON_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
 
-  /* انفجار قصاصات ورقية ملونة ومرتبة (بدون إيموجي) */
   function triggerCelebrationConfetti() {
     try {
       const base = {
@@ -753,12 +770,10 @@
       };
       const fire = (o) => confetti({ ...base, ...o });
 
-      // مدفعين من زوايا الشاشة السفلية
       const cannons = () => {
         fire({ particleCount: 70, angle: 60, spread: 65, startVelocity: 60, origin: { x: 0, y: 0.85 } });
         fire({ particleCount: 70, angle: 120, spread: 65, startVelocity: 60, origin: { x: 1, y: 0.85 } });
       };
-      // انفجار من الوسط
       const center = () => fire({ particleCount: 110, spread: 100, startVelocity: 45, origin: { x: 0.5, y: 0.55 } });
 
       cannons();
@@ -840,7 +855,6 @@
     return name.split('/').map(encodeURIComponent).join('/');
   }
 
-  /* الفيونكة الكاملة: جناحين + عقدة + أذيال */
   const BOW_SVG = `<svg class="ticket-bow" viewBox="0 0 140 150" aria-hidden="true">
 <defs>
   <linearGradient id="bwA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B2A0B8"/><stop offset=".55" stop-color="#6a5a70"/><stop offset="1" stop-color="#2B1B2C"/></linearGradient>
@@ -923,7 +937,13 @@
 
   function openMail(e) {
     if (e) e.preventDefault();
-    window.location.href = `googlegmail:///co?to=${encodeURIComponent(MAIL_TO)}&subject=${encodeURIComponent("بشأن | لغز الربوع")}`;
+    const to = encodeURIComponent(MAIL_TO);
+    const cc = encodeURIComponent(MAIL_CC);
+    const sub = encodeURIComponent(MAIL_SUBJECT);
+    window.location.href = `googlegmail:///co?to=${to}&cc=${cc}&subject=${sub}`;
+    setTimeout(() => {
+      if (!document.hidden) window.location.href = `mailto:${MAIL_TO}?cc=${cc}&subject=${sub}`;
+    }, 1500);
   }
 
   function triggerSecretAdminField() {
@@ -965,7 +985,7 @@
     }
   }
 
-  function showFormError(msg, fieldId) {
+  function showFormError(msg) {
     const errEl = document.getElementById('formError');
     if (errEl) errEl.textContent = msg;
   }
@@ -993,7 +1013,7 @@
       b.className = 'opt-btn';
       b.dataset.i = i;
       b.addEventListener('click', () => submitAnswerInteractive(i));
-      b.innerHTML = `<span class="opt-letter">${OPT_LETTERS[i] || (i + 1)}</span><span class="opt-text">${text}</span>`;
+      b.innerHTML = `<span class="opt-letter">${OPT_LETTERS[i] || (i + 1)}</span><span class="opt-text">${esc(text)}</span>`;
       box.appendChild(b);
     });
   }
@@ -1064,14 +1084,14 @@
     const name = nameInput.value.trim().replace(/\s+/g, ' ');
     const phone = normalizeDigits(phoneInput.value.trim());
 
-    if (name.split(' ').length < 2 || name.length < 5) { showFormError('فضلاً اكتبي اسمك الثلاثي كاملاً', 'userName'); return; }
-    if (!/^05\d{8}$/.test(phone)) { showFormError('رقم الجوال لازم يبدأ بـ 05', 'userPhone'); return; }
+    if (name.split(' ').length < 2 || name.length < 5) { showFormError('فضلاً اكتبي اسمك الثلاثي كاملاً'); return; }
+    if (!/^05\d{8}$/.test(phone)) { showFormError('رقم الجوال لازم يبدأ بـ 05'); return; }
 
     try {
       const res = await fetch(SCRIPT_URL + '?action=check&phone=' + encodeURIComponent(phone) + '&title=' + encodeURIComponent(caseTitle()) + '&t=' + Date.now(), { cache: 'no-store' });
       const st = await res.json();
       if (st && st.answered) {
-        showFormError('سبق وشاركتي في لغز هذا الأسبوع 🌸', 'userPhone');
+        showFormError('سبق وشاركتي في لغز هذا الأسبوع 🌸');
         return;
       }
     } catch (e) {}
@@ -1120,6 +1140,10 @@
       resultDiv.innerHTML = buildWinHTML(parsePromo(r.code));
       const winCard = resultDiv.querySelector('.res-card');
       if (winCard) winCard.classList.add('pending');
+      if (nextStepBtn) {
+        nextStepBtn.textContent = config.leaderboardActive ? "🏆 عرض لوحة الصدارة والتنافس" : "📸 عرض بوستر التحدي والمشاركة";
+        nextStepBtn.classList.add('hidden');
+      }
       triggerCelebrationConfetti();
       setTimeout(() => {
         if (winCard) winCard.classList.remove('pending');
@@ -1127,10 +1151,6 @@
       }, CONFETTI_MS);
       document.getElementById('posterUserName').textContent = "المحققة: " + userData.name;
       if (!isAdmin) { userData.points = r.points; userData.rank = r.rank; }
-      if (nextStepBtn) {
-        nextStepBtn.textContent = config.leaderboardActive ? "🏆 عرض لوحة الصدارة والتنافس" : "📸 عرض بوستر التحدي والمشاركة";
-        nextStepBtn.classList.add('hidden');
-      }
     } else {
       resultDiv.innerHTML = buildLoseHTML(r, isAdmin);
       if (nextStepBtn) nextStepBtn.classList.add('hidden');
