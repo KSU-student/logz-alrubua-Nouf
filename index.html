@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
   <title>لغز الربوع - لغز اليوم</title>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/canvas-confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <style>
     :root {
       --bg-dark: #2B1B2C;
@@ -298,7 +298,8 @@
     .card.card-flat { background: none; border: none; box-shadow: none; border-radius: 0; backdrop-filter: none; padding: 0.4rem 0.1rem 1rem; overflow: visible !important; }
     .card.card-flat .corner { display: none; }
 
-    .res-card { width: 100%; display: flex; flex-direction: column; align-items: stretch; gap: 0.85rem; text-align: center; margin-top: 0.6rem; overflow: visible !important; }
+    .res-card { width: 100%; display: flex; flex-direction: column; align-items: stretch; gap: 0.85rem; text-align: center; margin-top: 0.6rem; overflow: visible !important; transition: opacity 0.7s ease, transform 0.7s ease; }
+    .res-card.pending { opacity: 0; transform: translateY(14px); }
     .res-icon { align-self: center; width: 3.3rem; height: 3.3rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid; }
     .res-icon svg { width: 52%; height: 52%; }
     .res-icon.ok { border-color: #22c55e !important; color: #4ade80 !important; background: rgba(34, 197, 94, 0.2) !important; }
@@ -306,7 +307,6 @@
     .res-title { margin: 0; font-size: 1.1rem; font-weight: 900; line-height: 1.7; color: var(--white-soft); }
     .res-title.soft { font-size: 1rem; font-weight: 800; color: var(--violet-soft); }
 
-    /* تصميم التذكرة البيضاء للسماح ببروز الفيونكة فوقها بشكل جميل ومكشوف */
     .ticket {
       position: relative; width: 100%; padding: 1.5rem 1.1rem 1.1rem; border-radius: 1.1rem;
       background: #FFFFFF; color: #2B1B2C; border: 1.5px solid var(--violet);
@@ -321,10 +321,11 @@
     .ticket-seal { width: 2.2rem; height: 2.2rem; color: var(--violet); margin: 0 auto; }
     .logo-wrap { background: transparent !important; border: none !important; padding: 0 !important; box-shadow: none !important; }
     
-    /* الفيونكة البارزة بالحجم الطبيعي والموقع الدقيق من الصورة */
+    /* الفيونكة الكاملة (جناحين + عقدة + أذيال) */
     .ticket-bow {
-      position: absolute; top: -1.75rem; left: -1.45rem; width: 5.5rem; height: auto;
-      pointer-events: none; z-index: 10; opacity: 0.98; transform: rotate(-8deg);
+      position: absolute; top: -2.4rem; left: -2rem; width: 6.4rem; height: auto;
+      overflow: visible; pointer-events: none; z-index: 10;
+      transform: rotate(-8deg); filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35));
     }
 
     .tear { position: relative; width: calc(100% + 2.2rem); height: 0; margin: 0.9rem -1.1rem; border-top: 2px dashed rgba(142,124,147,0.5); }
@@ -334,25 +335,24 @@
     
     .code-label { font-size: 0.72rem; font-weight: 700; color: #6a5a70; margin-bottom: 6px; width: 100%; text-align: center; }
     
-    /* صندوق الكود الغامق والمربع الشفاف للنسخ على اليمين تماماً مثل الصورة بالضبط */
+    /* صندوق الكود + زر النسخ الصغير جنبه */
     .code-box {
-      display: flex; align-items: center; justify-content: space-between;
-      background: #2B1B2C; border-radius: 0.75rem; padding: 0.45rem 0.6rem 0.45rem 0.8rem; width: 100%;
-      position: relative;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #2B1B2C; border-radius: 0.75rem; padding: 0.4rem 0.5rem; width: 100%;
     }
     .code-text {
       flex: 1 1 auto; text-align: center; font-size: 1.45rem; font-weight: 900;
       letter-spacing: 2px; color: var(--white-soft); user-select: all;
     }
     .code-copy-icon-btn {
-      flex: 0 0 auto; width: 2.2rem; height: 2.2rem; border-radius: 0.5rem;
-      border: 1px solid rgba(210, 215, 223, 0.25); background: rgba(255, 255, 255, 0.12);
+      flex: 0 0 auto; width: 2rem; height: 2rem; padding: 0; border-radius: 0.5rem;
+      border: 1px solid rgba(210,215,223,0.35); background: rgba(255,255,255,0.14);
       color: var(--white-soft); display: flex; align-items: center; justify-content: center;
-      cursor: pointer; transition: 0.2s; margin-left: 2px;
+      cursor: pointer; transition: 0.2s;
     }
-    .code-copy-icon-btn:hover { background: rgba(255, 255, 255, 0.25); }
-    .code-copy-icon-btn.done { background: rgba(34, 197, 94, 0.4); border-color: #22c55e; color: #4ade80; }
-    .code-copy-icon-btn svg { width: 1.05rem; height: 1.05rem; fill: currentColor; }
+    .code-copy-icon-btn:hover { background: rgba(255,255,255,0.28); }
+    .code-copy-icon-btn.done { background: rgba(34,197,94,0.35); border-color: #22c55e; color: #4ade80; }
+    .code-copy-icon-btn svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; display: block; }
     
     .ticket-exp { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 0.8rem; font-size: 0.76rem; font-weight: 800; color: #47374c; width: 100%; }
     .ticket-exp svg { width: 1.1rem; height: 1.1rem; flex: 0 0 auto; color: #47374c; }
@@ -647,9 +647,11 @@
   const LOGO_SIZE_KEY = 'custom_logo_size_v3';
   const OPT_LETTERS = ['أ', 'ب', 'ج', 'د'];
   const CODE_ORDINALS = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس'];
+  const CONFETTI_MS = 2200; // مدة الاحتفال قبل ظهور التذكرة
 
   let currentLogoSize = parseFloat(localStorage.getItem(LOGO_SIZE_KEY)) || 9.0;
   let userUsedHint = false;
+  let lastAnswerCorrect = null;
 
   function updateLogoCSS(size) {
     currentLogoSize = Math.max(6, Math.min(35, size));
@@ -718,9 +720,23 @@
   const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>';
   const ICON_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
 
+  /* انفجار الفقاعات + إيموجي 🎉 على كامل الصفحة */
   function triggerCelebrationConfetti() {
     try {
-      confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 }, colors: ['#8E7C93', '#D2D7DF', '#ffffff', '#2B1B2C'], zIndex: 9999 });
+      const popper = confetti.shapeFromText ? confetti.shapeFromText({ text: '🎉', scalar: 3 }) : null;
+      const base = { zIndex: 9999, disableForReducedMotion: true };
+      const colors = ['#8E7C93', '#D2D7DF', '#ffffff', '#f6c978'];
+      const end = Date.now() + CONFETTI_MS;
+
+      confetti({ ...base, particleCount: 90, spread: 360, startVelocity: 35, origin: { x: 0.5, y: 0.4 }, colors });
+
+      (function frame() {
+        [[60, 0], [120, 1]].forEach(([angle, x]) => {
+          confetti({ ...base, particleCount: 3, angle, spread: 70, startVelocity: 55, origin: { x, y: 0.75 }, colors });
+          if (popper) confetti({ ...base, particleCount: 2, angle, spread: 80, startVelocity: 45, origin: { x, y: 0.75 }, shapes: [popper], scalar: 3, flat: true });
+        });
+        if (Date.now() < end) requestAnimationFrame(frame);
+      })();
     } catch (e) {}
   }
 
@@ -796,7 +812,22 @@
     return name.split('/').map(encodeURIComponent).join('/');
   }
 
-  const BOW_SVG = `<svg class="ticket-bow" viewBox="0 0 120 116" aria-hidden="true"><defs><linearGradient id="bwL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B2A0B8"/><stop offset=".55" stop-color="#6a5a70"/><stop offset="1" stop-color="#2B1B2C"/></linearGradient><linearGradient id="bwR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B2A0B8"/><stop offset=".55" stop-color="#6a5a70"/><stop offset="1" stop-color="#2B1B2C"/></linearGradient></defs><path d="M55 47C43 21 14 12 7 29C1 44 19 63 55 54Z" fill="url(#bwL)"/><path d="M65 47C77 21 106 12 113 29C119 44 101 63 65 54Z" fill="url(#bwR)"/></svg>`;
+  /* الفيونكة الكاملة: جناحين + عقدة + أذيال */
+  const BOW_SVG = `<svg class="ticket-bow" viewBox="0 0 140 150" aria-hidden="true">
+<defs>
+  <linearGradient id="bwA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B2A0B8"/><stop offset=".55" stop-color="#6a5a70"/><stop offset="1" stop-color="#2B1B2C"/></linearGradient>
+  <linearGradient id="bwB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B2A0B8"/><stop offset=".55" stop-color="#6a5a70"/><stop offset="1" stop-color="#2B1B2C"/></linearGradient>
+  <linearGradient id="bwT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E7C93"/><stop offset="1" stop-color="#2B1B2C"/></linearGradient>
+  <radialGradient id="bwK" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#D2D7DF"/><stop offset=".6" stop-color="#6a5a70"/><stop offset="1" stop-color="#2B1B2C"/></radialGradient>
+</defs>
+<path d="M58 58L70 58C74 84 66 104 52 128L46 112L30 118C46 100 56 80 58 58Z" fill="url(#bwT)"/>
+<path d="M64 58L74 56C84 76 96 92 108 106L92 106L90 122C76 100 66 80 64 58Z" fill="url(#bwT)"/>
+<path d="M62 52C50 22 12 10 6 34C1 56 30 66 62 52Z" fill="url(#bwA)"/>
+<path d="M62 52C74 18 114 8 122 32C128 54 96 66 62 52Z" fill="url(#bwB)"/>
+<path d="M56 48C44 28 20 22 14 34" fill="none" stroke="#D2D7DF" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+<path d="M68 48C80 26 104 20 114 32" fill="none" stroke="#D2D7DF" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+<ellipse cx="62" cy="54" rx="10" ry="9" fill="url(#bwK)"/>
+</svg>`;
 
   function buildWinHTML(promo) {
     let ticket = '';
@@ -806,9 +837,9 @@
       const descText = promo.desc ? esc(promo.desc) : '';
       const d = fmtDate(promo.exp);
 
-      ticket = `<div class="ticket">${BOW_SVG}${brand}${descText ? `<div class="ticket-desc">${descText}</div>` : ''}<div class="code-label">كود الخصم</div><div class="code-box"><div class="code-text" id="promoCodeText">${esc(promo.code)}</div><button type="button" class="code-copy-icon-btn" id="copyCodeBtn" onclick="copyPromoCode()">${ICON_COPY}</button></div><div class="tear"></div>${d ? `<div class="ticket-exp">${ICON_CAL}<span>صالحة حتى ${esc(d)}</span></div>` : ''}</div>`;
+      ticket = `<div class="ticket">${BOW_SVG}${brand}${descText ? `<div class="ticket-desc">${descText}</div>` : ''}<div class="code-label">كود الخصم</div><div class="code-box"><div class="code-text" id="promoCodeText">${esc(promo.code)}</div><button type="button" class="code-copy-icon-btn" id="copyCodeBtn" onclick="copyPromoCode()" aria-label="نسخ الكود">${ICON_COPY}</button></div>${d ? `<div class="tear"></div><div class="ticket-exp">${ICON_CAL}<span>صالحة حتى ${esc(d)}</span></div>` : ''}</div>`;
     }
-    return `<div class="res-card win"><div class="res-icon ok">${ICON_CHECK}</div><h2 class="res-title">${esc(config.successMsg || 'إجابة صحيحة!')}</h2>${ticket}</div>`;
+    return `<div class="res-card win"><h2 class="res-title">${esc(config.successMsg || 'إجابة صحيحة!')}</h2>${ticket}</div>`;
   }
 
   function buildLoseHTML(r, isAdmin) {
@@ -1056,12 +1087,18 @@
     lastAnswerCorrect = !!r.correct;
     if (r.correct) {
       resultDiv.innerHTML = buildWinHTML(parsePromo(r.code));
+      const winCard = resultDiv.querySelector('.res-card');
+      if (winCard) winCard.classList.add('pending');
       triggerCelebrationConfetti();
+      setTimeout(() => {
+        if (winCard) winCard.classList.remove('pending');
+        if (nextStepBtn) nextStepBtn.classList.remove('hidden');
+      }, CONFETTI_MS);
       document.getElementById('posterUserName').textContent = "المحققة: " + userData.name;
       if (!isAdmin) { userData.points = r.points; userData.rank = r.rank; }
       if (nextStepBtn) {
         nextStepBtn.textContent = config.leaderboardActive ? "🏆 عرض لوحة الصدارة والتنافس" : "📸 عرض بوستر التحدي والمشاركة";
-        nextStepBtn.classList.remove('hidden');
+        nextStepBtn.classList.add('hidden');
       }
     } else {
       resultDiv.innerHTML = buildLoseHTML(r, isAdmin);
